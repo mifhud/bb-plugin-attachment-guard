@@ -72,7 +72,7 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
 }
 
 function formatSize(bytes?: number): string {
-  if (!bytes) return "ukuran tidak diketahui";
+  if (!bytes) return "size unknown";
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
@@ -111,7 +111,7 @@ function GuardBanner() {
       (composer.scope.projectId || undefined);
     if (!projectId) {
       throw new Error(
-        `Belum ada project terpilih untuk membaca "${attachment.name}". Pilih project dulu, lalu expand lagi.`,
+        `No project is selected to read "${attachment.name}". Select a project first, then expand again.`,
       );
     }
     const result = await sdk.projects.attachments.read({
@@ -143,7 +143,7 @@ function GuardBanner() {
           text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
         } catch {
           throw new Error(
-            `"${attachment.name}" bukan teks UTF-8 yang valid, jadi tidak bisa di-expand. Draft tidak berubah.`,
+            `"${attachment.name}" is not valid UTF-8 text, so it cannot be expanded. The draft is unchanged.`,
           );
         }
         const meta = {
@@ -172,9 +172,9 @@ function GuardBanner() {
       composer.focus();
       setNote(
         [
-          inlined > 0 ? `${inlined} file di-inline ke prompt.` : "",
+          inlined > 0 ? `${inlined} file(s) inlined into the prompt.` : "",
           instructed > 0
-            ? `${instructed} file besar tetap terlampir; agent akan membacanya lewat attachment_read.`
+            ? `${instructed} large file(s) remain attached; the agent will read them via attachment_read.`
             : "",
         ]
           .filter(Boolean)
@@ -183,7 +183,7 @@ function GuardBanner() {
     } catch (error) {
       experimental_showErrorToast({
         error,
-        fallbackMessage: "Expand attachment gagal. Draft tidak berubah.",
+        fallbackMessage: "Expand attachment failed. The draft is unchanged.",
       });
     } finally {
       composer.setInputLock(false);
@@ -195,12 +195,12 @@ function GuardBanner() {
     <div className="flex flex-wrap items-center gap-2 px-3 py-2 text-sm" role="status">
       <Icon name="Paperclip" className="size-4 shrink-0 text-muted-foreground" />
       <span className="min-w-0 flex-1">
-        Attachment teks:{" "}
+        Text attachment:{" "}
         {textAttachments
           .map((a) => `${a.name} (${formatSize(a.sizeBytes)})`)
           .join(", ")}
-        . Tanpa expand, agent membaca file lewat{" "}
-        <code>attachment_read</code> per potongan.
+        . Without expanding, the agent reads the file in chunks via{" "}
+        <code>attachment_read</code>.
         {note ? <span className="block text-muted-foreground">{note}</span> : null}
       </span>
       <Button type="button" size="sm" onClick={() => void expand()} disabled={busy}>
