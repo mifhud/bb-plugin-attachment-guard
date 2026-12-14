@@ -40,4 +40,9 @@ covers text classification, UTF-8 byte slicing (chained chunks reconstruct
 the input exactly), guard token collisions, and block formats.
 
 Install: `bb plugin install .` from this directory, then reload bb or run
-`bb plugin reload attachment-guard`.
+`bb plugin reload attachment-guard`. Once the marketplace listing is live,
+`bb plugin install attachment-guard` works too.
+
+Marketplace listing metadata lives in `package.json` (`keywords`,
+`bbMarketplace.category`, `bbMarketplace.screenshots`) and
+`PLUGIN_OVERVIEW.md`; the crawler reads them from the newest `vX.Y.Z` tag.

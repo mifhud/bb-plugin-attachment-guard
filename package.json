@@ -6,14 +6,31 @@
     "bb": ">=0.50",
     "bbPluginSdk": ">=0.6.202"
   },
+  "keywords": [
+    "bb-plugin",
+    "attachments",
+    "pasted-text",
+    "file-attachments",
+    "agent-tools",
+    "verbatim-read",
+    "sha256"
+  ],
   "bb": {
     "name": "Attachment Guard",
-    "description": "Reads pasted text and attached files verbatim instead of letting them be misread: expands small text attachments into the prompt and gives agents a chunked, hash-verified attachment_read tool for large ones.",
+    "description": "Puts every pasted text and attached file into the prompt verbatim, so the agent reads the real bytes instead of a truncated preview. Small text attachments are inlined with their byte count, sha256, and line count; larger ones stay attached and get a chunked read tool. Agents verify the hash before quoting a line. Adds one composer banner and one tool, with no account, network, or other install needed.",
     "branding": {
       "icon": "Paperclip"
     },
     "server": "./server.ts",
     "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "thread-content",
+    "secondaryCategories": ["memory-and-context"],
+    "screenshots": [
+      "./screenshots/composer-banner.png",
+      "./screenshots/expanded-prompt.png"
+    ]
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.1",
